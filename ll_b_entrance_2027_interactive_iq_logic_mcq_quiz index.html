@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LL.B Entrance 2027 - බුද්ධි විශ්ලේෂණය හා තර්කනය (Interactive MCQ Quiz)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .math-font {
+            font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg sticky top-0 z-40 border-b-2 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Brand & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-blue-950 flex items-center justify-center font-extrabold text-xl shadow-md shrink-0">
+                        ⚖️
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-400/30">LL.B ENTRANCE 2027</span>
+                            <span class="text-xs text-blue-200 hidden sm:inline">• පුහුණු ප්‍රශ්නාවලිය</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+                            බුද්ධි විශ්ලේෂණය හා තර්කනය (IQ & Logic Quiz)
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Download HTML & Copy Code -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="downloadQuizHTML()" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-blue-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>HTML ගොනුව බාගත කරන්න</span>
+                    </button>
+                    <button onclick="openCodeModal()" class="flex items-center gap-1.5 bg-blue-800/80 hover:bg-blue-700 text-white border border-blue-600 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        <span>කේතය ලබාගන්න</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mode & Stats Control Bar -->
+    <div class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+            <!-- Mode Switcher -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button id="btn-mode-practice" onclick="setMode('practice')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-900 text-white shadow-sm cursor-pointer">
+                    පුහුණු මාදිලිය (Practice)
+                </button>
+                <button id="btn-mode-exam" onclick="setMode('exam')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+                    විභාග මාදිලිය (Exam)
+                </button>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+                <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                    <span class="text-slate-500">කාලය:</span>
+                    <span id="timer-display" class="font-bold math-font text-blue-900">00:00</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                    <span class="text-emerald-700">නිවැරදි:</span>
+                    <span id="score-correct" class="font-extrabold math-font text-emerald-700">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200">
+                    <span class="text-rose-700">වැරදි:</span>
+                    <span id="score-wrong" class="font-extrabold math-font text-rose-700">0</span>
+                </div>
+                <button onclick="resetQuiz()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer">
+                    මුල සිට අරඹන්න
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-1.5">
+            <div id="progress-bar" class="bg-amber-500 h-1.5 transition-all duration-300" style="width: 4.35%"></div>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left/Main Column: Question Card & Solution Viewer -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+            
+            <!-- Exam Summary Banner (Shown when exam is finished) -->
+            <div id="exam-summary-banner" class="hidden bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg border border-amber-400/50 fade-in">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">විභාග ප්‍රතිඵල වාර්තාව</span>
+                        <h2 class="text-2xl font-extrabold mt-1">ඔබේ මුළු ලකුණු: <span id="final-score-text" class="text-amber-400 math-font">0 / 23</span> (<span id="final-percent-text" class="math-font">0%</span>)</h2>
+                        <p class="text-blue-200 text-sm mt-1">පහත එක් එක් ප්‍රශ්නයට අදාළ නිවැරදි පිළිතුරු සහ කෙටි/දිගු විසඳුම් ක්‍රම දැන් පරීක්ෂා කළ හැක.</p>
+                    </div>
+                    <button onclick="resetQuiz()" class="bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold px-5 py-2.5 rounded-xl shadow transition shrink-0 cursor-pointer">
+                        නැවත උත්සාහ කරන්න
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div id="question-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7 fade-in">
+                <!-- Top Metadata -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="q-badge" class="bg-blue-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg math-font">
+                            ප්‍රශ්නය 01 / 23
+                        </span>
+                        <span id="q-category" class="bg-amber-100 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded-lg">
+                            ගණිතමය තර්කනය
+                        </span>
+                    </div>
+                    <button id="btn-flag" onclick="toggleFlag()" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition cursor-pointer">
+                        <span>🚩</span>
+                        <span id="flag-text">සලකුණු කරන්න</span>
+                    </button>
+                </div>
+
+                <!-- Logic Puzzle Context Box (Shown only for Q14 sub-questions) -->
+                <div id="q-context-box" class="hidden mb-5 bg-blue-50/80 border border-blue-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                    <p class="font-bold text-blue-950 mb-1.5 flex items-center gap-1.5">
+                        <span>📋</span> පොදු තොරතුරු (ප්‍රශ්න 14 - 16 සඳහා):
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                        <li><strong>නුවන්, රුවන්, ගයාන් සහ රොෂාන්</strong> යන මිතුරන් සිවුදෙනා සතුව ලැප්ටොප් පරිගණක ඇත.</li>
+                        <li>ඒවායින් <strong>දෙකක් රිදී (Silver)</strong> පාට වන අතර, <strong>එකක් කළු (Black)</strong> සහ <strong>අනෙක රතු (Red)</strong> වේ.</li>
+                        <li>පරිගණක වලින් <strong>දෙකක් 'ගේමිං' (Gaming)</strong> මාදිලියේ වන අතර ඉතිරි <strong>දෙක 'ඔෆිස්' (Office)</strong> මාදිලියේ වේ.</li>
+                        <li>ගේමිං ලැප්ටොප් දෙකෙන් එකක් රිදී පාට වන අතර අනෙක කළු පාට වේ.</li>
+                        <li>නුවන්ගේ ලැප්ටොප් එක ගේමිං මාදිලියේ එකක් වුවද එය කළු පාට නොවේ.</li>
+                        <li>ඔෆිස් මාදිලියේ ලැප්ටොප් සතුව ඇත්තේ ගයාන්ට සහ රොෂාන්ට පමණි.</li>
+                        <li>රොෂාන්ගේ ලැප්ටොප් එක රිදී පාට එකක් නොවේ.</li>
+                    </ul>
+                </div>
+
+                <!-- Question Text -->
+                <h2 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+                    <!-- Injected via JS -->
+                </h2>
+
+                <!-- Options List -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Action Bar below Options -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 cursor-pointer">
+                            ← පෙර ප්‍රශ්නය
+                        </button>
+                        <button id="btn-next" onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm transition cursor-pointer">
+                            ඊළඟ ප්‍රශ්නය →
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="btn-reveal" onclick="revealSolution()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+                            💡 පිළිතුර සහ විසඳුම පෙන්වන්න
+                        </button>
+                        <button id="btn-finish-exam" onclick="finishExam()" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition cursor-pointer">
+                            ✓ විභාගය අවසන් කරන්න
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution & Explanation Box (Hidden until answered in Practice mode, or revealed, or Exam finished) -->
+            <div id="solution-card" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-900/20 overflow-hidden fade-in">
+                <!-- Status Banner -->
+                <div id="feedback-banner" class="px-5 py-3.5 flex items-center justify-between font-bold text-sm sm:text-base">
+                    <!-- Dynamic status text -->
+                </div>
+
+                <!-- Method Tabs -->
+                <div class="bg-slate-50 px-5 pt-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex gap-2">
+                        <button id="tab-short" onclick="switchSolutionTab('short')" class="px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm border-t border-x transition cursor-pointer bg-white text-amber-700 border-slate-200 -mb-px">
+                            ⚡ කෙටි ක්‍රමය (Short Method)
+                        </button>
+                        <button id="tab-long" onclick="switchSolutionTab('long')" class="px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm border-t border-x transition cursor-pointer bg-slate-100 text-slate-600 border-transparent hover:text-slate-900">
+                            📝 දිගු ක්‍රමය (Step-by-Step)
+                        </button>
+                        <button id="tab-both" onclick="switchSolutionTab('both')" class="px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm border-t border-x transition cursor-pointer bg-slate-100 text-slate-600 border-transparent hover:text-slate-900 hidden sm:inline-block">
+                            📑 ක්‍රම දෙකම
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Solution Content -->
+                <div class="p-5 sm:p-6 space-y-4">
+                    <div id="sol-short-box" class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                        <h3 class="text-sm font-extrabold text-amber-900 mb-2 flex items-center gap-1.5">
+                            <span>⚡</span> කෙටි විසඳුම් ක්‍රමය (විභාග කෙටි සූත්‍රය / තර්කය):
+                        </h3>
+                        <div id="sol-short-text" class="text-sm text-slate-800 leading-relaxed space-y-1.5"></div>
+                    </div>
+
+                    <div id="sol-long-box" class="hidden bg-blue-50/60 border border-blue-200 rounded-xl p-4">
+                        <h3 class="text-sm font-extrabold text-blue-950 mb-2 flex items-center gap-1.5">
+                            <span>📝</span> දිගු විසඳුම් ක්‍රමය (පියවරෙන් පියවර පැහැදිලි කිරීම):
+                        </h3>
+                        <div id="sol-long-text" class="text-sm text-slate-800 leading-relaxed space-y-1.5"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Question Navigator Palette -->
+        <aside class="lg:col-span-4 space-y-5">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sticky top-24">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-900 text-base">ප්‍රශ්න පුවරුව (Navigator)</h3>
+                    <span class="text-xs font-semibold text-slate-500 math-font">මුළු ප්‍රශ්න: 23</span>
+                </div>
+
+                <!-- Grid of 23 Questions -->
+                <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
+                    <!-- Buttons injected via JS -->
+                </div>
+
+                <!-- Legend -->
+                <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-blue-900 inline-block"></span>
+                        <span>දැනට පවතින</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+                        <span>නිවැරදි පිළිතුර</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span>
+                        <span>වැරදි පිළිතුර</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+                        <span>සලකුණු කළ (Flag)</span>
+                    </div>
+                </div>
+
+                <!-- Offline/Online Tip Card -->
+                <div class="mt-5 bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                    <p class="font-bold text-slate-800 mb-1">💡 උපදෙස්:</p>
+                    <p>ඉහළ ඇති <strong>"HTML ගොනුව බාගත කරන්න"</strong> බොත්තම එබීමෙන් මෙම සම්පූර්ණ ප්‍රශ්නාවලිය ඔබේ පරිගණකයට හෝ දුරකථනයට බාගත කර අන්තර්ජාලය නොමැතිව වුවද පුහුණු විය හැක.</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">පණිවිඩය</span>
+    </div>
+
+    <!-- Source Code Modal -->
+    <div id="code-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 bg-blue-950 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg">සම්පූර්ණ HTML කේතය (Standalone Source Code)</h3>
+                <button onclick="closeCodeModal()" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <span>මෙම කේතය පිටපත් කර <code>quiz.html</code> ලෙස Save කර ඕනෑම Web Browser එකකින් විවෘත කරන්න.</span>
+                <div class="flex gap-2">
+                    <button onclick="copySourceCode()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                        📋 කේතය පිටපත් කරන්න (Copy)
+                    </button>
+                    <button onclick="downloadQuizHTML()" class="bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                        ⬇️ Download .html
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 overflow-auto flex-1 bg-slate-900">
+                <textarea id="source-code-textarea" readonly class="w-full h-80 bg-slate-900 text-emerald-400 font-mono text-xs focus:outline-none resize-none"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Complete Question Bank from lesson-197.pdf (23 MCQs covering all questions)
+        const questions = [
+            {
+                id: 1,
+                category: "සමගාමී සමීකරණ / වාහන සහ රෝද",
+                question: "එක්තරා රථගාලක මෝටර් සයිකල් (රෝද 2) සහ කාර් රථ (රෝද 4) නවතා ඇත. එහි ඇති මුළු වාහන සංඛ්‍යාව 30 කි. එම සියලුම වාහන වල ඇති රෝදවල මුළු එකතුව 100 කි. එසේනම් එහි ඇති කාර් රථ සංඛ්‍යාව කීයද?",
+                options: ["10", "15", "20", "25"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> රෝද 4 වාහන ගණන = <span class="math-font font-bold">(මුළු රෝද ගණන − 2 × මුළු වාහන ගණන) ÷ 2</span></p>
+                    <p>• ගණනය කිරීම: <span class="math-font font-bold">(100 − 2 × 30) ÷ 2 = (100 − 60) ÷ 2 = 40 ÷ 2 = 20</span></p>
+                    <p>• <em>විකල්ප ක්‍රමය:</em> (මුළු රෝද ÷ 2) − මුළු වාහන = (100 ÷ 2) − 30 = 50 − 30 = <strong>20</strong></p>
+                `,
+                longMethod: `
+                    <p>• කාර් රථ ගණන <span class="math-font font-bold">x</span> ද, මෝටර් සයිකල් ගණන <span class="math-font font-bold">y</span> ද යැයි ගනිමු.</p>
+                    <p>1) මුළු වාහන සංඛ්‍යාව: <span class="math-font">x + y = 30  ⇒  y = 30 − x</span></p>
+                    <p>2) මුළු රෝද සංඛ්‍යාව: <span class="math-font">4x + 2y = 100</span></p>
+                    <p>3) දෙවන සමීකරණයට <span class="math-font">y</span> ආදේශ කළ විට: <span class="math-font">4x + 2(30 − x) = 100</span></p>
+                    <p>4) <span class="math-font">4x + 60 − 2x = 100  ⇒  2x = 40  ⇒  <strong>x = 20</strong></span> (කාර් රථ 20 කි).</p>
+                `
+            },
+            {
+                id: 2,
+                category: "සංඛ්‍යා රටා සහ මධ්‍යන්‍යය",
+                question: "එක ළඟ පිහිටි (අනුක්‍රමික) ඔත්තේ සංඛ්‍යා 7 ක මධ්‍යන්‍යය 45 වේ. එසේනම් මෙම සංඛ්‍යා 7 න් විශාලතම සංඛ්‍යාව කුමක්ද?",
+                options: ["51", "53", "49", "55"],
+                correctIndex: 0,
+                shortMethod: `
+                    <p>• අනුක්‍රමික ඔත්තේ සංඛ්‍යා 7 ක මධ්‍යන්‍යය යනු හරියටම <strong>මැද (4 වැනි) සංඛ්‍යාවයි</strong>. එනම් 4 වැනි සංඛ්‍යාව <strong>45</strong> වේ.</p>
+                    <p>• 4 වැනි සංඛ්‍යාවේ සිට විශාලතම (7 වැනි) සංඛ්‍යාවට තවත් ඔත්තේ සංඛ්‍යා 3 ක් ඉදිරියෙන් ඇත.</p>
+                    <p>• විශාලතම සංඛ්‍යාව = <span class="math-font font-bold">45 + (3 × 2) = 45 + 6 = 51</span></p>
+                    <p>• සංඛ්‍යා පෙළ: 39, 41, 43, <strong>[45]</strong>, 47, 49, <strong>51</strong></p>
+                `,
+                longMethod: `
+                    <p>• කුඩාම ඔත්තේ සංඛ්‍යාව <span class="math-font font-bold">x</span> නම්, අනුක්‍රමික ඔත්තේ සංඛ්‍යා 7 වන්නේ: <span class="math-font">x, (x+2), (x+4), (x+6), (x+8), (x+10), (x+12)</span></p>
+                    <p>• මධ්‍යන්‍යය = සංඛ්‍යා 7 හි එකතුව ÷ 7 = 45</p>
+                    <p>• <span class="math-font">[x + (x+2) + (x+4) + (x+6) + (x+8) + (x+10) + (x+12)] ÷ 7 = 45</span></p>
+                    <p>• <span class="math-font">(7x + 42) ÷ 7 = 45  ⇒  x + 6 = 45  ⇒  x = 39</span></p>
+                    <p>• විශාලතම සංඛ්‍යාව = <span class="math-font">x + 12 = 39 + 12 = <strong>51</strong></span></p>
+                `
+            },
+            {
+                id: 3,
+                category: "දුර, වේගය සහ කාලය (දුම්රිය)",
+                question: "මීටර් 120 ක් දිග දුම්රියක් පැයට කි.මී. 60 ක වේගයෙනුත්, මීටර් 130 ක් දිග තවත් දුම්රියක් පැයට කි.මී. 30 ක වේගයෙනුත් සමාන්තර මාර්ග දෙකක එකිනෙක දෙසට (ප්‍රතිවිරුද්ධ දිශාවලට) ගමන් කරයි. ඒවා එකිනෙක මුණගැසුණු මොහොතේ සිට සම්පූර්ණයෙන්ම පසුකර යාමට තත්පර කීයක් ගතවේද?",
+                options: ["15", "10", "12", "8"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• ප්‍රතිවිරුද්ධ දිශාවට ගමන් කරන විට <strong>සාපේක්ෂ වේගය</strong> එකතු වේ: <span class="math-font font-bold">60 + 30 = 90 km/h</span></p>
+                    <p>• <span class="math-font">km/h</span> අගය <span class="math-font">m/s</span> කිරීමට <span class="math-font font-bold">5/18</span> න් ගුණ කරන්න: <span class="math-font font-bold">90 × (5/18) = 25 m/s</span></p>
+                    <p>• පසුකර යා යුතු මුළු දිග = <span class="math-font font-bold">120 + 130 = 250 m</span></p>
+                    <p>• ගතවන කාලය = <span class="math-font font-bold">250 ÷ 25 = තත්පර 10</span></p>
+                `,
+                longMethod: `
+                    <p>1) දුම්රිය දෙක එකිනෙක සම්පූර්ණයෙන් පසුකර යාමට ගමන් කළ යුතු මුළු දුර = දුම්රිය දෙකෙහි දිගෙහි එකතුව = <span class="math-font">120 m + 130 m = 250 m</span></p>
+                    <p>2) ප්‍රතිවිරුද්ධ දිශාවලට ගමන් කරන බැවින් සාපේක්ෂ වේගය = <span class="math-font">60 km/h + 30 km/h = 90 km/h</span></p>
+                    <p>3) වේගය තත්පරයට මීටර් (<span class="math-font">m/s</span>) බවට හැරවීම: <span class="math-font">(90 × 1000 m) ÷ 3600 s = 90,000 ÷ 3600 = 25 m/s</span></p>
+                    <p>4) ගතවන කාලය = මුළු දුර ÷ සාපේක්ෂ වේගය = <span class="math-font">250 ÷ 25 = <strong>තත්පර 10</strong></span></p>
+                `
+            },
+            {
+                id: 4,
+                category: "මිශ්‍රණ සහ ප්‍රතිශත",
+                question: "බැරලයක පිරිසිදු කිරි ලීටර් 40 ක් ඇත. මෙයින් කිරි ලීටර් 4 ක් පිටතට ගෙන ඒ වෙනුවට ජලය ලීටර් 4 ක් එකතු කරනු ලැබේ. ඉන්පසුව එම මිශ්‍රණයෙන් නැවත ලීටර් 4ක් ගෙන ජලය එකතු කෙරේ. මේ ආකාරයට තවත් එක් වතාවක් (එනම් මුළු ක්‍රියාවලිය 3 වතාවක්) සිදුකළේ නම්, අවසානයේ බැරලයේ ඉතිරිව ඇති පිරිසිදු කිරි ප්‍රමාණය කොපමණද?",
+                options: ["ලීටර් 28", "ලීටර් 29.16", "ලීටර් 30", "ලීටර් 25.6"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> ඉතිරි කිරි = <span class="math-font font-bold">මුල් ප්‍රමාණය × (1 − ඉවත් කරන ප්‍රමාණය / මුල් ප්‍රමාණය)<sup>n</sup></span></p>
+                    <p>• මෙහි <span class="math-font">n = 3</span> වේ: <span class="math-font font-bold">40 × (1 − 4/40)<sup>3</sup> = 40 × (0.9)<sup>3</sup></span></p>
+                    <p>• <span class="math-font font-bold">40 × 0.729 = ලීටර් 29.16</span></p>
+                `,
+                longMethod: `
+                    <p>• <strong>1 වන වතාවට පසු:</strong> කිරි ලීටර් 4ක් ඉවත් කර ජලය 4ක් දැමූ විට, ඉතිරි පිරිසිදු කිරි = <span class="math-font">40 − 4 = 36 L</span> (ජලය 4 L).</p>
+                    <p>• <strong>2 වන වතාවට පසු:</strong> මිශ්‍රණයෙන් ලීටර් 4ක් (එනම් මුළු 40 L න් <span class="math-font">4/40 = 1/10</span> ක්) ඉවත් කරන විට ඉවත් වන කිරි ප්‍රමාණය = <span class="math-font">36 × (1/10) = 3.6 L</span>. ඉතිරි කිරි = <span class="math-font">36 − 3.6 = 32.4 L</span>.</p>
+                    <p>• <strong>3 වන වතාවට පසු:</strong> නැවත <span class="math-font">1/10</span> ක් ඉවත් කරන විට ඉවත් වන කිරි = <span class="math-font">32.4 × (1/10) = 3.24 L</span>. අවසානයේ ඉතිරි පිරිසිදු කිරි = <span class="math-font">32.4 − 3.24 = <strong>ලීටර් 29.16</strong></span></p>
+                `
+            },
+            {
+                id: 5,
+                category: "කාලය සහ කාර්යය (මිනිස් දින)",
+                question: "මිනිසුන් 20 දෙනෙකුට නිවසක් සෑදීමට දින 30 ක් ගතවේ. ඔවුන් සියලුදෙනා එක්ව දින 10 ක් වැඩ කළ පසු, ඉන් මිනිසුන් 5 දෙනෙක් වැඩය අතහැර යයි. ඉතිරි වී ඇති වැඩ ප්‍රමාණය නිම කිරීමට, ඉතිරි වී සිටින මිනිසුන්ට තව දින කීයක් ගතවේද?",
+                options: ["20", "25", "26.66 (26 2/3)", "30"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• දින 10 ක් වැඩ කළ පසු, මිනිසුන් 20 දෙනාට තවත් <strong>දින 20 ක</strong> (<span class="math-font">30 − 10</span>) වැඩ ඉතිරිව ඇත.</p>
+                    <p>• ඉතිරි වැඩ ප්‍රමාණය = <span class="math-font font-bold">20 × 20 = 400 මිනිස් දින</span>.</p>
+                    <p>• ඉතිරි මිනිසුන් ගණන = <span class="math-font">20 − 5 = 15</span>.</p>
+                    <p>• ගතවන දින ගණන = <span class="math-font font-bold">400 ÷ 15 = 80 ÷ 3 = 26 2/3 (26.66)</span></p>
+                `,
+                longMethod: `
+                    <p>1) මුළු වැඩ ප්‍රමාණය = මිනිසුන් × දින = <span class="math-font">20 × 30 = 600 මිනිස් දින</span>.</p>
+                    <p>2) පළමු දින 10 තුළ මිනිසුන් 20 දෙනා නිම කළ වැඩ = <span class="math-font">20 × 10 = 200 මිනිස් දින</span>.</p>
+                    <p>3) ඉතිරි වැඩ ප්‍රමාණය = <span class="math-font">600 − 200 = 400 මිනිස් දින</span>.</p>
+                    <p>4) මිනිසුන් 5 දෙනෙක් ඉවත් වූ පසු ඉතිරි මිනිසුන් = <span class="math-font">20 − 5 = 15 දෙනෙකි</span>.</p>
+                    <p>5) ඉතිරි වැඩ නිම කිරීමට ගතවන දින ගණන = <span class="math-font">400 ÷ 15 = <strong>26 2/3 (26.66)</strong></span></p>
+                `
+            },
+            {
+                id: 6,
+                category: "ලාභ, අලාභ සහ වට්ටම්",
+                question: "වෙළෙන්දෙකුට අවශ්‍ය වී ඇත්තේ තම භාණ්ඩයකින් පාරිභෝගිකයාට 10% ක වට්ටමක් (Discount) ලබා දී, ඉන්පසු 20% ක ලාභයක් (Profit) ද ලැබීමටය. භාණ්ඩයේ ගැනුම් මිල (Cost price) රුපියල් 900 ක් නම්, ඔහු ඊට සලකුණු කළ යුතු මිල (Marked Price) කීයද?",
+                options: ["රු. 1080", "රු. 1200", "රු. 1100", "රු. 1250"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> සලකුණු මිල = <span class="math-font font-bold">ගැනුම් මිල × [(100 + ලාභ%) ÷ (100 − වට්ටම්%)]</span></p>
+                    <p>• සලකුණු මිල = <span class="math-font font-bold">900 × [(100 + 20) ÷ (100 − 10)]</span></p>
+                    <p>• <span class="math-font font-bold">900 × (120 ÷ 90) = 10 × 120 = රු. 1200</span></p>
+                `,
+                longMethod: `
+                    <p>1) භාණ්ඩයේ ගැනුම් මිල = රු. 900.</p>
+                    <p>2) 20% ක ලාභයක් ලැබීමට විකිණිය යුතු මිල = <span class="math-font">900 × (120 ÷ 100) = රු. 1080</span>.</p>
+                    <p>3) සලකුණු කළ මිලෙන් 10% ක වට්ටමක් දුන් පසු විකුණුම් මිල සලකුණු මිලෙන් 90% ක් වේ.</p>
+                    <p>4) සලකුණු මිල × <span class="math-font">(90 ÷ 100) = 1080</span></p>
+                    <p>5) සලකුණු මිල = <span class="math-font">(1080 × 100) ÷ 90 = <strong>රු. 1200</strong></span></p>
+                `
+            },
+            {
+                id: 7,
+                category: "ප්‍රතිශත වෙනස්වීම්",
+                question: "රූපවාහිනී යන්ත්‍රයක මිල හදිසියේම 25% කින් ඉහළ යයි. යම් කාලයකට පසු, එහි අලුත් මිල අඩු කර නැවතත් තිබූ මුල් මිලටම ගෙන ඒමට වෙළෙන්දා තීරණය කරයි. එසේනම් ඔහු අලුත් මිලෙන් කොපමණ ප්‍රතිශතයක් අඩු කළ යුතුද?",
+                options: ["25%", "20%", "30%", "15%"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> අඩු කළ යුතු ප්‍රතිශතය = <span class="math-font font-bold">[වැඩි වූ % ÷ (100 + වැඩි වූ %)] × 100%</span></p>
+                    <p>• <span class="math-font font-bold">[25 ÷ (100 + 25)] × 100% = (25 ÷ 125) × 100% = (1 ÷ 5) × 100% = 20%</span></p>
+                `,
+                longMethod: `
+                    <p>1) රූපවාහිනියේ මුල් මිල රු. 100 යැයි උපකල්පනය කරමු.</p>
+                    <p>2) මිල 25% කින් ඉහළ ගිය පසු අලුත් මිල = <span class="math-font">100 + 25 = රු. 125</span>.</p>
+                    <p>3) අලුත් මිල නැවත මුල් මිල වන රු. 100 ට ගෙන ඒමට අඩු කළ යුතු මුදල = <span class="math-font">125 − 100 = රු. 25</span>.</p>
+                    <p>4) අලුත් මිලට (රු. 125 ට) සාපේක්ෂව අඩු කළ යුතු ප්‍රතිශතය = <span class="math-font">(25 ÷ 125) × 100% = <strong>20%</strong></span></p>
+                `
+            },
+            {
+                id: 8,
+                category: "සමගාමී සමීකරණ (හිස් සහ කකුල්)",
+                question: "ජීවීන් ඇති කරන ගොවිපළක, කකුල් 3ක් ඇති 'සිග්මා' නම් පක්ෂීන් ද, කකුල් 5ක් ඇති 'ඔමේගා' නම් සතුන් ද සිටිති. මෙම ගොවිපළේ සිටින මුළු සතුන්ගේ හිස් ගණන 20 ක් වන අතර, මුළු කකුල් ගණන 86 කි. එසේනම් එහි සිටින 'ඔමේගා' සතුන් ගණන කීයද?",
+                options: ["7", "10", "13", "15"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• සියලුම සතුන් 20 දෙනාට කකුල් 3 බැගින් තිබුණේ නම් මුළු කකුල් ගණන = <span class="math-font font-bold">20 × 3 = 60</span>.</p>
+                    <p>• වැඩිපුර ඇති කකුල් ගණන = <span class="math-font font-bold">86 − 60 = 26</span>.</p>
+                    <p>• එක් 'ඔමේගා' සතෙකුට කකුල් 2 ක් (<span class="math-font">5 − 3</span>) වැඩි බැවින්, ඔමේගා සතුන් ගණන = <span class="math-font font-bold">26 ÷ 2 = 13</span></p>
+                `,
+                longMethod: `
+                    <p>• ඔමේගා සතුන් ගණන <span class="math-font font-bold">x</span> ද, සිග්මා පක්ෂීන් ගණන <span class="math-font font-bold">y</span> ද යැයි ගනිමු.</p>
+                    <p>1) මුළු හිස් ගණන: <span class="math-font">x + y = 20  ⇒  y = 20 − x</span></p>
+                    <p>2) මුළු කකුල් ගණන: <span class="math-font">5x + 3y = 86</span></p>
+                    <p>3) <span class="math-font">y</span> ආදේශ කළ විට: <span class="math-font">5x + 3(20 − x) = 86</span></p>
+                    <p>4) <span class="math-font">5x + 60 − 3x = 86  ⇒  2x = 26  ⇒  <strong>x = 13</strong></span> (ඔමේගා සතුන් 13 කි).</p>
+                `
+            },
+            {
+                id: 9,
+                category: "සාපේක්ෂ වේගය (හඹා යාම)",
+                question: "එක්තරා ගම්මානයකට කඩා වදින සොම්බියෙක් තත්පරයට මීටර් 10 ක වේගයෙන් දිව යයි. ඌගෙන් බේරී පලායන මිනිසෙකු තත්පරයට මීටර් 8 ක වේගයෙන් දිව යයි. සොම්බියා මිනිසා පසුපස හඹා යාම ආරම්භ කරන මොහොතේ, මිනිසා සිටින්නේ සොම්බියාට වඩා මීටර් 50 ක් ඉදිරියෙනි. මිනිසාව ග්‍රහණය කර ගැනීමට සොම්බියාට තත්පර කීයක් ගතවේද?",
+                options: ["10", "20", "25", "50"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• දෙදෙනාම <strong>එකම දිශාවට</strong> දුවන විට සාපේක්ෂ වේගය අඩු වේ: <span class="math-font font-bold">10 − 8 = 2 m/s</span> (සෑම තත්පරයකදීම පරතරය මීටර් 2 කින් අඩු වේ).</p>
+                    <p>• මීටර් 50 ක පරතරය පියවීමට ගතවන කාලය = <span class="math-font font-bold">50 ÷ 2 = තත්පර 25</span></p>
+                `,
+                longMethod: `
+                    <p>1) සොම්බියා මිනිසා අල්ලා ගැනීමට ගතවන කාලය <span class="math-font font-bold">t</span> තත්පර යැයි ගනිමු.</p>
+                    <p>2) <span class="math-font">t</span> තත්පරයකදී සොම්බියා දුවන දුර = <span class="math-font">10t</span>.</p>
+                    <p>3) <span class="math-font">t</span> තත්පරයකදී මිනිසා දුවන දුර = <span class="math-font">8t</span>.</p>
+                    <p>4) මිනිසා මීටර් 50 ක් ඉදිරියෙන් සිටි නිසා: <span class="math-font">10t = 8t + 50</span></p>
+                    <p>5) <span class="math-font">2t = 50  ⇒  <strong>t = තත්පර 25</strong></span></p>
+                `
+            },
+            {
+                id: 10,
+                category: "අනුක්‍රමික ප්‍රතිශත වෙනස්වීම්",
+                question: "ඔන්ලයින් වෙළඳපොළක 'ක්‍රිප්ටොකරන්සි' වල මිල සඳුදා දිනයේදී 25% කින් ඉහළ යයි. නමුත් අඟහරුවාදා දිනයේදී සිදුවූ වෙළඳපොළ කඩාවැටීමක් නිසා එහි මිල නැවතත් 20% කින් පහළ වැටේ. එසේනම් එහි මුල් මිලට සාපේක්ෂව දැන් මිලෙහි සිදුවී ඇති ශුද්ධ වෙනස (Net Change) ප්‍රතිශතයක් ලෙස කොපමණද?",
+                options: ["5% කින් වැඩි වී ඇත", "0% (මිලෙහි වෙනසක් වී නැත)", "5% කින් අඩු වී ඇත", "4% කින් අඩු වී ඇත"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> ශුද්ධ වෙනස = <span class="math-font font-bold">a + b + (a × b) ÷ 100</span></p>
+                    <p>• මෙහි <span class="math-font">a = +25</span> සහ <span class="math-font">b = −20</span> වේ.</p>
+                    <p>• <span class="math-font font-bold">+25 − 20 + [(25 × −20) ÷ 100] = 5 − (500 ÷ 100) = 5 − 5 = 0%</span> (වෙනසක් නැත).</p>
+                `,
+                longMethod: `
+                    <p>1) ක්‍රිප්ටොකරන්සි මුල් මිල රු. 100 යැයි ගනිමු.</p>
+                    <p>2) සඳුදා 25% කින් ඉහළ ගිය පසු මිල = <span class="math-font">100 + 25 = රු. 125</span>.</p>
+                    <p>3) අඟහරුවාදා රු. 125 න් 20% ක් පහළ වැටේ: අඩු වන මුදල = <span class="math-font">125 × (20 ÷ 100) = රු. 25</span>.</p>
+                    <p>4) අඟහරුවාදා අවසන් මිල = <span class="math-font">125 − 25 = රු. 100</span>.</p>
+                    <p>5) මුල් මිල (100) සහ අවසන් මිල (100) සමාන බැවින් ශුද්ධ වෙනස <strong>0%</strong> කි.</p>
+                `
+            },
+            {
+                id: 11,
+                category: "ඔරලෝසු කටු අතර කෝණය",
+                question: "ඔරලෝසුවේ වෙලාව ප.ව. 3:30 ලෙස සටහන් වන විට, එහි පැය කටුව සහ මිනිත්තු කටුව අතර සෑදෙන සුළු කෝණය අංශක කීයද?",
+                options: ["90°", "75°", "105°", "60°"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>කෙටි සූත්‍රය:</strong> කෝණය = <span class="math-font font-bold">|30H − 5.5M|</span> (මෙහි H = 3, M = 30)</p>
+                    <p>• <span class="math-font font-bold">|30(3) − 5.5(30)| = |90 − 165| = 75°</span></p>
+                `,
+                longMethod: `
+                    <p>1) ඔරලෝසු මුහුණතක (360°) අංක 2 ක් අතර කෝණය = <span class="math-font">360° ÷ 12 = 30°</span>.</p>
+                    <p>2) ප.ව. 3:30 වන විට මිනිත්තු කටුව 6 මත පිහිටයි. 12 සිට මිනිත්තු කටුවට ඇති කෝණය = <span class="math-font">6 × 30° = 180°</span>.</p>
+                    <p>3) පැය කටුව 3 සහ 4 අතර හරියටම මැද (3.5) පිහිටයි. 12 සිට පැය කටුවට ඇති කෝණය = <span class="math-font">3.5 × 30° = 105°</span>.</p>
+                    <p>4) කටු දෙක අතර කෝණය = <span class="math-font">180° − 105° = <strong>75°</strong></span></p>
+                `
+            },
+            {
+                id: 12,
+                category: "නල සහ ජල ටැංකි",
+                question: "ජල ටැංකියක් පිරවීමට A නමැති බටයට පැය 4ක් ද, B නමැති බටයට පැය 6ක් ද ගතවේ. ටැංකියේ පතුලේ ඇති C නම් සිදුරකින්, සම්පූර්ණයෙන් පිරුණු ටැංකියක් පැය 12කින් හිස් වේ. ටැංකිය හිස්ව ඇති අවස්ථාවක මෙම බට තුනම එකවර විවෘත කළහොත් ටැංකිය පිරී යාමට කොපමණ වේලාවක් ගතවේද?",
+                options: ["පැය 3", "පැය 2.4", "පැය 5", "පැය 2"],
+                correctIndex: 0,
+                shortMethod: `
+                    <p>• 4, 6, සහ 12 හි කුඩාම පොදු ගුණාකාරය (LCM) = <strong>12</strong> (ටැංකියේ ධාරිතාව <strong>ඒකක 12</strong> යැයි ගනිමු).</p>
+                    <p>• පැයකදී සිදුවන වෙනස: A පුරවයි (<span class="math-font">+3</span>), B පුරවයි (<span class="math-font">+2</span>), C හිස් කරයි (<span class="math-font">−1</span>).</p>
+                    <p>• පැයකට පිරෙන ශුද්ධ ඒකක = <span class="math-font font-bold">3 + 2 − 1 = ඒකක 4</span>.</p>
+                    <p>• ටැංකිය පිරීමට ගතවන කාලය = <span class="math-font font-bold">12 ÷ 4 = පැය 3</span></p>
+                `,
+                longMethod: `
+                    <p>1) පැය 1 කදී A බටයෙන් පිරෙන ටැංකියේ කොටස = <span class="math-font">1/4</span></p>
+                    <p>2) පැය 1 කදී B බටයෙන් පිරෙන ටැංකියේ කොටස = <span class="math-font">1/6</span></p>
+                    <p>3) පැය 1 කදී C සිදුරෙන් හිස් වන ටැංකියේ කොටස = <span class="math-font">1/12</span></p>
+                    <p>4) තුනම විවෘත කළ විට පැය 1 කදී පිරෙන කොටස = <span class="math-font">1/4 + 1/6 − 1/12 = (3 + 2 − 1)/12 = 4/12 = 1/3</span></p>
+                    <p>5) පැයකට <span class="math-font">1/3</span> ක් පිරේ නම්, සම්පූර්ණ ටැංකිය පිරීමට ගතවන කාලය = <strong>පැය 3</strong></p>
+                `
+            },
+            {
+                id: 13,
+                category: "තාර්කික සමානුපාත (වඳුරන් සහ කෙසෙල්)",
+                question: "වඳුරන් 5 දෙනෙකුට කෙසෙල් ගෙඩි 5 ක් කෑමට හරියටම මිනිත්තු 5 ක් ගතවේ. එසේනම්, එම වේගයෙන්ම වඳුරන් 50 දෙනෙකුට කෙසෙල් ගෙඩි 50 ක් කෑමට කොපමණ කාලයක් ගතවේද?",
+                options: ["මිනිත්තු 50", "මිනිත්තු 5", "මිනිත්තු 250", "මිනිත්තු 10"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• වඳුරන් 5 දෙනා එකවර කෙසෙල් 1 බැගින් කෑමට ගන්නේ මිනිත්තු 5 කි. එනම් <strong>එක් වඳුරෙකුට කෙසෙල් 1 ක් කෑමට මිනිත්තු 5 ක්</strong> ගතවේ.</p>
+                    <p>• එබැවින් වඳුරන් 50 දෙනාද එකවර කෙසෙල් 1 බැගින් කන විට ගතවන්නේ <strong>මිනිත්තු 5</strong> ක් පමණි.</p>
+                `,
+                longMethod: `
+                    <p>• <strong>කාර්ය සූත්‍රය:</strong> <span class="math-font">(M<sub>1</sub> × T<sub>1</sub>) ÷ W<sub>1</sub> = (M<sub>2</sub> × T<sub>2</sub>) ÷ W<sub>2</sub></span></p>
+                    <p>• මෙහි M = වඳුරන් ගණන, T = කාලය, W = කෙසෙල් ගණන.</p>
+                    <p>• <span class="math-font">(5 × 5) ÷ 5 = (50 × T<sub>2</sub>) ÷ 50</span></p>
+                    <p>• <span class="math-font">5 = T<sub>2</sub>  ⇒  <strong>T<sub>2</sub> = මිනිත්තු 5</strong></span></p>
+                `
+            },
+            {
+                id: 14,
+                category: "තර්කන ප්‍රහේලිකාව (ප්‍රශ්නය 1/3)",
+                hasLaptopContext: true,
+                question: "ඉහත තොරතුරු වලට අනුව, රිදී (Silver) පාට ලැප්ටොප් හිමි දෙදෙනා කවුරුන්ද?",
+                options: ["නුවන් සහ රුවන්", "නුවන් සහ ගයාන්", "ගයාන් සහ රොෂාන්", "රුවන් සහ රොෂාන්"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• ගයාන්, රොෂාන් = <strong>ඔෆිස්</strong> (6). එබැවින් නුවන්, රුවන් = <strong>ගේමිං</strong>.</p>
+                    <p>• ගේමිං වර්ණ = රිදී, කළු (4). නුවන් කළු නොවන නිසා (5) <strong>නුවන් = රිදී (ගේමිං)</strong>, රුවන් = කළු (ගේමිං).</p>
+                    <p>• රොෂාන් රිදී නොවන නිසා (7) ඔෆිස් අතරින් <strong>ගයාන් = රිදී (ඔෆිස්)</strong> වේ.</p>
+                    <p>• එබැවින් රිදී ලැප්ටොප් හිමියන්: <strong>නුවන් සහ ගයාන්</strong>.</p>
+                `,
+                longMethod: `
+                    <p>1) 6 වන ඉඟිය අනුව ගයාන් සහ රොෂාන් සතුව <strong>ඔෆිස්</strong> ලැප්ටොප් ඇත. ඉතිරි දෙදෙනා වන නුවන් සහ රුවන් සතුව <strong>ගේමිං</strong> ලැප්ටොප් ඇත.</p>
+                    <p>2) 4 සහ 5 ඉඟි අනුව ගේමිං ලැප්ටොප් රිදී හෝ කළු වන අතර නුවන් කළු නොවේ. එබැවින් <strong>නුවන් = රිදී (ගේමිං)</strong> සහ <strong>රුවන් = කළු (ගේමිං)</strong> වේ.</p>
+                    <p>3) මුළු රිදී ලැප්ටොප් 2 ක් ඇත (2 වන ඉඟිය). ඉන් එකක් නුවන්ට ඇති බැවින් අනෙක් රිදී ලැප්ටොප් එක ඔෆිස් මාදිලියේ විය යුතුය.</p>
+                    <p>4) රොෂාන්ගේ ලැප්ටොප් එක රිදී නොවන නිසා (7 වන ඉඟිය), අනෙක් රිදී ලැප්ටොප් එක <strong>ගයාන්ට</strong> අයත් වේ.</p>
+                `
+            },
+            {
+                id: 15,
+                category: "තර්කන ප්‍රහේලිකාව (ප්‍රශ්නය 2/3)",
+                hasLaptopContext: true,
+                question: "ඉහත තොරතුරු වලට අනුව, 'ඔෆිස්' (Office) ලැප්ටොප් දෙකෙහි වර්ණ මොනවාද?",
+                options: ["රිදී සහ කළු", "කළු සහ රතු", "රිදී සහ රතු", "රිදී සහ රිදී"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• මුළු වර්ණ 4: <strong>රිදී, රිදී, කළු, රතු</strong>.</p>
+                    <p>• ගේමිං ලැප්ටොප් දෙකෙහි වර්ණ <strong>රිදී සහ කළු</strong> බව 4 වන ඉඟියේ දී ඇත.</p>
+                    <p>• එබැවින් ඉතිරි වන ඔෆිස් ලැප්ටොප් දෙකෙහි වර්ණ වන්නේ <strong>රිදී සහ රතු</strong> ය.</p>
+                `,
+                longMethod: `
+                    <p>• 2 වන ඉඟිය: මුළු ලැප්ටොප් 4 හි වර්ණ = {රිදී, රිදී, කළු, රතු}.</p>
+                    <p>• 4 වන ඉඟිය: ගේමිං ලැප්ටොප් 2 හි වර්ණ = {රිදී, කළු}.</p>
+                    <p>• මුළු වර්ණ සමූහයෙන් ගේමිං වර්ණ ඉවත් කළ විට ඔෆිස් ලැප්ටොප් 2 සඳහා ඉතිරි වන්නේ <strong>රිදී සහ රතු</strong> පමණි (ගයාන් = රිදී, රොෂාන් = රතු).</p>
+                `
+            },
+            {
+                id: 16,
+                category: "තර්කන ප්‍රහේලිකාව (ප්‍රශ්නය 3/3)",
+                hasLaptopContext: true,
+                question: "ඉහත තොරතුරු වලට අනුව, කළු පාට ගේමිං (Black Gaming) ලැප්ටොප් එක කාගේද?",
+                options: ["නුවන්ගේ", "රුවන්ගේ", "ගයාන්ගේ", "රොෂාන්ගේ"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• ගේමිං ලැප්ටොප් හිමි දෙදෙනා <strong>නුවන් සහ රුවන්</strong> ය (ගයාන්, රොෂාන් ඔෆිස් නිසා).</p>
+                    <p>• නුවන්ගේ ලැප්ටොප් එක කළු නොවන නිසා (5 වන ඉඟිය), කළු පාට ගේමිං ලැප්ටොප් එක <strong>රුවන්ගේ</strong> වේ.</p>
+                `,
+                longMethod: `
+                    <p>1) ගයාන් සහ රොෂාන් ඔෆිස් ලැප්ටොප් හිමියන් බැවින් ගේමිං ලැප්ටොප් හිමි වන්නේ නුවන්ට සහ රුවන්ටය.</p>
+                    <p>2) ගේමිං ලැප්ටොප් දෙකෙන් එකක් රිදී ද අනෙක කළු ද වේ.</p>
+                    <p>3) 5 වන ඉඟියෙන් නුවන්ගේ ලැප්ටොප් එක කළු නොවන බව තහවුරු කරන බැවින්, කළු ගේමිං ලැප්ටොප් එක <strong>රුවන්ට</strong> අයත් වේ.</p>
+                `
+            },
+            {
+                id: 17,
+                category: "පරතර සහ විදුලි කණු",
+                question: "මීටර් 260ක් දිගැති සෘජු මාර්ගයක එක සමාන පරතරය සහිතව විදුලි කණු 14ක් සිටුවා ඇත (පළමු සහ අවසාන කණු ද මාර්ගයේ අග සහ මුල පිහිටයි). එසේනම් එම කණු පේළියේ 4 වැනි කණුව සහ 11 වැනි කණුව අතර දුර කොපමණද?",
+                options: ["මීටර් 120", "මීටර් 140", "මීටර් 160", "මීටර් 130"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• කණු 14 ක් අතර ඇති <strong>පරතර ගණන</strong> = <span class="math-font font-bold">14 − 1 = 13</span>.</p>
+                    <p>• එක් පරතරයක දුර = <span class="math-font font-bold">260 ÷ 13 = මීටර් 20</span>.</p>
+                    <p>• 4 වැනි සහ 11 වැනි කණු අතර පරතර ගණන = <span class="math-font font-bold">11 − 4 = 7</span>.</p>
+                    <p>• දුර = <span class="math-font font-bold">7 × 20 = මීටර් 140</span></p>
+                `,
+                longMethod: `
+                    <p>1) මාර්ගයේ දෙකෙළවරම කණු ඇති විට, මුළු පරතර සංඛ්‍යාව = මුළු කණු ගණන − 1 = <span class="math-font">14 − 1 = 13</span>.</p>
+                    <p>2) යාබද කණු දෙකක් අතර දුර = මුළු දුර ÷ පරතර ගණන = <span class="math-font">260 m ÷ 13 = 20 m</span>.</p>
+                    <p>3) 4 වැනි කණුවේ සිට 11 වැනි කණුව දක්වා ඇති පරතර ගණන = <span class="math-font">11 − 4 = 7</span>.</p>
+                    <p>4) 4 වැනි සහ 11 වැනි කණු අතර මුළු දුර = <span class="math-font">7 × 20 m = <strong>මීටර් 140</strong></span></p>
+                `
+            },
+            {
+                id: 18,
+                category: "චක්‍රීය රටා (විදුලි බුබුලු වැල)",
+                question: "රතු, නිල්, කොළ, කහ, සුදු, රතු, නිල්, කොළ, කහ, සුදු... යනාදී වශයෙන් වර්ණ 5ක රටාවකට අනුව සකස් කළ විදුලි බුබුලු වැලක, හමුවන 150 වැනි 'කොළ' පාට බුබුලය, මුළු බුබුලු වැලේ කී වැනි ස්ථානයේ පිහිටයිද?",
+                options: ["745 වැනි", "748 වැනි", "750 වැනි", "753 වැනි"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• වර්ණ 5 ක කාණ්ඩයක <strong>'කොළ' යනු 3 වැනි බුබුලයි</strong> (1:රතු, 2:නිල්, <strong>3:කොළ</strong>, 4:කහ, 5:සුදු).</p>
+                    <p>• 150 වැනි කොළ බුබුලට පෙර සම්පූර්ණ කාණ්ඩ <strong>149 ක්</strong> ඇත: <span class="math-font font-bold">149 × 5 = 745</span>.</p>
+                    <p>• ඊළඟ කාණ්ඩයේ 3 වැනි බුබුල: <span class="math-font font-bold">745 + 3 = 748 වැනි ස්ථානය</span> (හෝ <span class="math-font">150 × 5 − 2 = 748</span>).</p>
+                `,
+                longMethod: `
+                    <p>1) සෑම බුබුලු 5 කට වරක්ම රටාව නැවත ආරම්භ වේ.</p>
+                    <p>2) කොළ පාට බුබුලු හමුවන ස්ථාන: 1 වැනි කොළ බුබුල = 3, 2 වැනි කොළ බුබුල = 8, 3 වැනි කොළ බුබුල = 13...</p>
+                    <p>3) මෙය පළමු පදය <span class="math-font">a = 3</span> සහ පොදු අන්තරය <span class="math-font">d = 5</span> වන සමාන්තර ශ්‍රේඪියකි.</p>
+                    <p>4) <span class="math-font">n</span> වැනි පදය <span class="math-font">T<sub>n</sub> = a + (n − 1)d</span></p>
+                    <p>5) <span class="math-font">T<sub>150</sub> = 3 + (150 − 1) × 5 = 3 + (149 × 5) = 3 + 745 = <strong>748 වැනි ස්ථානය</strong></span></p>
+                `
+            },
+            {
+                id: 19,
+                category: "උපරිම අවස්ථා විශ්ලේෂණය",
+                question: "එකිනෙකට සර්වසම පෙට්ටි 4 ක් ඇත. A පෙට්ටියේ නිල් 3 යි සුදු 5 යි; B පෙට්ටියේ නිල් 6 යි සුදු 1 යි; C පෙට්ටියේ නිල් 2 යි සුදු 4 යි; D පෙට්ටියේ නිල් 4 යි සුදු 4 යි. මෙම සෑම පෙට්ටියකින්ම අහඹු ලෙස බෝල 5 බැගින් පිටතට ගනු ලබයි. මෙහිදී අතට පත්විය හැකි උපරිම නිල් බෝල සංඛ්‍යාව කීයද?",
+                options: ["15", "14", "13", "16"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• එක් පෙට්ටියකින් ගන්නේ බෝල 5 ක් බැවින්, එයින් ලැබිය හැකි උපරිම නිල් බෝල ගණන = <strong>එහි ඇති නිල් බෝල ගණන හෝ 5 න් කුඩා අගයයි</strong>.</p>
+                    <p>• A න් උපරිම = <strong>3</strong> | B න් උපරිම = <strong>5</strong> (6ක් තිබුණත් ගන්නේ 5යි) | C න් උපරිම = <strong>2</strong> | D න් උපරිම = <strong>4</strong></p>
+                    <p>• මුළු උපරිම නිල් බෝල = <span class="math-font font-bold">3 + 5 + 2 + 4 = 14</span></p>
+                `,
+                longMethod: `
+                    <p>• සෑම පෙට්ටියකින්ම බෝල 5 බැගින් තෝරා ගැනීමේදී උපරිම නිල් බෝල ලැබෙන වාසනාවන්තම අවස්ථාව සලකමු:</p>
+                    <p>1) <strong>A පෙට්ටිය</strong> (නිල් 3, සුදු 5): බෝල 5 ක් ගන්නා විට ඇති නිල් බෝල 3 ම සහ සුදු බෝල 2 ක් ලැබිය හැක → <strong>නිල් 3</strong></p>
+                    <p>2) <strong>B පෙට්ටිය</strong> (නිල් 6, සුදු 1): නිල් බෝල 6 ක් ඇති බැවින් ගන්නා බෝල 5 ම නිල් විය හැක → <strong>නිල් 5</strong></p>
+                    <p>3) <strong>C පෙට්ටිය</strong> (නිල් 2, සුදු 4): ඇති නිල් බෝල 2 ම සහ සුදු බෝල 3 ක් ලැබිය හැක → <strong>නිල් 2</strong></p>
+                    <p>4) <strong>D පෙට්ටිය</strong> (නිල් 4, සුදු 4): ඇති නිල් බෝල 4 ම සහ සුදු බෝල 1 ක් ලැබිය හැක → <strong>නිල් 4</strong></p>
+                    <p>• මුළු එකතුව = <span class="math-font">3 + 5 + 2 + 4 = <strong>14</strong></span></p>
+                `
+            },
+            {
+                id: 20,
+                category: "ඝන වස්තු සහ පෘෂ්ඨ වර්ගඵලය",
+                question: "විශාල ඝනකයක පාර්ශ්ව සියල්ලේම මුළු වර්ගඵලය වර්ග සෙ.මී. 150 කි. මෙම ඝනකය, කුඩා සර්වසම ඝනක 64 කට කැපූ විට ලැබෙන කුඩා ඝනක 64 හිම පාර්ශ්වවල වර්ගඵලයේ මුළු එකතුව වර්ග සෙ.මී. කොපමණ ද?",
+                options: ["300", "450", "600", "900"],
+                correctIndex: 2,
+                shortMethod: `
+                    <p>• කුඩා ඝනක 64 = <span class="math-font font-bold">4<sup>3</sup></span> (එනම් එක් දාරයක් කොටස් <span class="math-font font-bold">n = 4</span> කට කපා ඇත).</p>
+                    <p>• ඝනකයක් කොටස් <span class="math-font">n<sup>3</sup></span> කට කැපූ විට මුළු පෘෂ්ඨ වර්ගඵලය <strong>n ගුණයකින්</strong> වැඩි වේ.</p>
+                    <p>• නව මුළු වර්ගඵලය = <span class="math-font font-bold">150 × 4 = 600 cm²</span></p>
+                `,
+                longMethod: `
+                    <p>1) ඝනකයකට මුහුණත් 6 ක් ඇත. එක් මුහුණතක වර්ගඵලය = <span class="math-font">150 ÷ 6 = 25 cm²</span>.</p>
+                    <p>2) විශාල ඝනකයේ පැත්තක දිග = <span class="math-font">√25 = 5 cm</span>.</p>
+                    <p>3) කුඩා ඝනක 64 ක් ලැබීමට දිග, පළල, උස 4 බැගින් (<span class="math-font">4 × 4 × 4 = 64</span>) කැපිය යුතුය. එබැවින් කුඩා ඝනකයක පැත්තක දිග = <span class="math-font">5 ÷ 4 = 1.25 cm</span>.</p>
+                    <p>4) එක් කුඩා ඝනකයක මුළු පෘෂ්ඨ වර්ගඵලය = <span class="math-font">6 × (1.25)<sup>2</sup> = 6 × 1.5625 = 9.375 cm²</span>.</p>
+                    <p>5) කුඩා ඝනක 64 හිම මුළු වර්ගඵලය = <span class="math-font">64 × 9.375 = <strong>600 cm²</strong></span></p>
+                `
+            },
+            {
+                id: 21,
+                category: "තාර්කික ප්‍රකාශ (සත්‍ය / අසත්‍ය)",
+                question: "රජෙකු සතුව රන්, රිදී සහ ලෝකඩ ලෙස පෙට්ටි 3ක් ඇත. මෙයින් එක් පෙට්ටියක දියමන්තියක් සඟවා ඇති අතර නිවැරදි වන්නේ එකම එක ප්‍රකාශයක් පමණි. [1. රන් පෙට්ටිය: 'දියමන්තිය ඇත්තේ මේ පෙට්ටියේය.' | 2. රිදී පෙට්ටිය: 'දියමන්තිය මේ පෙට්ටියේ නොමැත.' | 3. ලෝකඩ පෙට්ටිය: 'දියමන්තිය රන් පෙට්ටියේ නොමැත.'] දියමන්තිය අඩංගු වන්නේ කුමන පෙට්ටියකද?",
+                options: ["රන් පෙට්ටියේ", "රිදී පෙට්ටියේ", "ලෝකඩ පෙට්ටියේ", "නිශ්චිතව කිව නොහැක"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• රන් පෙට්ටියේ ප්‍රකාශය ("රන් පෙට්ටියේ ඇත") සහ ලෝකඩ පෙට්ටියේ ප්‍රකාශය ("රන් පෙට්ටියේ නැත") <strong>එකිනෙකට ප්‍රතිවිරුද්ධය</strong>.</p>
+                    <p>• එබැවින් එම දෙකෙන් <strong>එකක් අනිවාර්යයෙන්ම සත්‍ය</strong> වේ. මුළු සත්‍ය ප්‍රකාශ ගණන 1 ක් නිසා <strong>රිදී පෙට්ටියේ ප්‍රකාශය අසත්‍ය</strong> විය යුතුය.</p>
+                    <p>• "දියමන්තිය මේ (රිදී) පෙට්ටියේ නොමැත" යන්න අසත්‍ය නිසා, දියමන්තිය ඇත්තේ <strong>රිදී පෙට්ටියේ</strong> ය.</p>
+                `,
+                longMethod: `
+                    <p>• එක් එක් පෙට්ටිය තුළ දියමන්තිය ඇතැයි උපකල්පනය කර ප්‍රකාශ 3 පරීක්ෂා කරමු (සත්‍ය විය යුත්තේ 1 ක් පමණි):</p>
+                    <p>1) <strong>රන් පෙට්ටියේ ඇත්නම්:</strong> රන් (සත්‍ය), රිදී (සත්‍ය), ලෝකඩ (අසත්‍ය) → සත්‍ය 2 ක් ඇති බැවින් වැරදිය.</p>
+                    <p>2) <strong>රිදී පෙට්ටියේ ඇත්නම්:</strong> රන් (අසත්‍ය), රිදී (අසත්‍ය), ලෝකඩ (සත්‍ය) → සත්‍ය 1 ක් පමණක් ඇති බැවින් <strong>නිවැරදිය!</strong></p>
+                    <p>3) <strong>ලෝකඩ පෙට්ටියේ ඇත්නම්:</strong> රන් (අසත්‍ය), රිදී (සත්‍ය), ලෝකඩ (සත්‍ය) → සත්‍ය 2 ක් ඇති බැවින් වැරදිය.</p>
+                `
+            },
+            {
+                id: 22,
+                category: "ත්‍රිකෝණාකාර ඇසිරුම් (සබන් පෙට්ටි)",
+                question: "වෙළඳසැලක සබන් පෙට්ටි අසුරා තිබෙන්නේ ත්‍රිකෝණාකාර ආකෘතියක් ලැබෙන ආකාරයට තට්ටු ලෙසය. මෙහි පහළම තට්ටුවේ සබන් පෙට්ටි 11ක් අසුරා තිබේ. අසුරා ඇති මුළු සබන් පෙට්ටි ගණන කීයද?",
+                options: ["55", "66", "72", "60"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• <strong>ත්‍රිකෝණ සංඛ්‍යා සූත්‍රය:</strong> මුළු ගණන = <span class="math-font font-bold">[n × (n + 1)] ÷ 2</span></p>
+                    <p>• මෙහි <span class="math-font">n = 11</span> වේ: <span class="math-font font-bold">(11 × 12) ÷ 2 = 11 × 6 = 66</span></p>
+                `,
+                longMethod: `
+                    <p>• ත්‍රිකෝණාකාර ඇසිරුමක ඉහළම පේළියේ 1 ක්, දෙවන පේළියේ 2 ක් ලෙස පහළම පේළියේ 11 ක් දක්වා පිහිටයි.</p>
+                    <p>• මුළු සබන් පෙට්ටි ගණන = <span class="math-font">1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 = <strong>66</strong></span></p>
+                `
+            },
+            {
+                id: 23,
+                category: "ත්‍රිකෝණාකාර ඇසිරුම් (සැමන් ටින්)",
+                question: "වෙළඳසැලක සැමන් ටින් අසුරා තිබෙන්නේ ත්‍රිකෝණාකාර ආකෘතියක් ලැබෙන ආකාරයටය. මෙහි පහළ සිට ඉහළට ඇති හතරවන තට්ටුවේ සැමන් ටින් 9ක් ඇත. මෙහි අසුරා ඇති මුළු සැමන් ටින් ගණන කීයද?",
+                options: ["66", "78", "91", "45"],
+                correctIndex: 1,
+                shortMethod: `
+                    <p>• පහළ සිට 4 වැනි තට්ටුවේ 9 ක් නම්, පහළට එන විට 1 බැගින් වැඩි වේ: 3 වැනි = 10, 2 වැනි = 11, <strong>පහළම (1 වැනි) තට්ටුව = 12</strong> (<span class="math-font">n = 12</span>).</p>
+                    <p>• මුළු ටින් ගණන = <span class="math-font font-bold">(12 × 13) ÷ 2 = 6 × 13 = 78</span></p>
+                `,
+                longMethod: `
+                    <p>1) පහළම තට්ටුවේ සිට ඉහළට යන විට සැමන් ටින් ගණන 1 බැගින් අඩු වේ.</p>
+                    <p>2) 4 වැනි තට්ටුවේ ටින් 9 ක් ඇති බැවින්: 3 වැනි තට්ටුව = 10, 2 වැනි තට්ටුව = 11, පහළම තට්ටුව = 12.</p>
+                    <p>3) ඒ අනුව ඉහළ සිට පහළට 1 සිට 12 දක්වා පේළි 12 ක් ඇත.</p>
+                    <p>4) මුළු ටින් ගණන = <span class="math-font">1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 + 11 + 12 = <strong>78</strong></span></p>
+                `
+            }
+        ];
+
+        // Application State
+        let currentIndex = 0;
+        let mode = 'practice'; // 'practice' or 'exam'
+        let examSubmitted = false;
+        let userAnswers = new Array(questions.length).fill(null);
+        let flagged = new Array(questions.length).fill(false);
+        let revealed = new Array(questions.length).fill(false);
+        let activeTab = 'short'; // 'short', 'long', 'both'
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        // Initialize Quiz
+        function init() {
+            startTimer();
+            renderNavigator();
+            renderQuestion();
+        }
+
+        // Timer Logic
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (mode === 'exam' && examSubmitted) return;
+                timerSeconds++;
+                const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                const secs = String(timerSeconds % 60).padStart(2, '0');
+                document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        // Mode Switching
+        function setMode(newMode) {
+            if (mode === newMode) return;
+            mode = newMode;
+            
+            const btnPractice = document.getElementById('btn-mode-practice');
+            const btnExam = document.getElementById('btn-mode-exam');
+            
+            if (mode === 'practice') {
+                btnPractice.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-900 text-white shadow-sm cursor-pointer";
+                btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer";
+                document.getElementById('btn-reveal').classList.remove('hidden');
+                document.getElementById('btn-finish-exam').classList.add('hidden');
+                document.getElementById('exam-summary-banner').classList.add('hidden');
+            } else {
+                btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-900 text-white shadow-sm cursor-pointer";
+                btnPractice.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer";
+                resetQuiz(false);
+                document.getElementById('btn-reveal').classList.add('hidden');
+                document.getElementById('btn-finish-exam').classList.remove('hidden');
+                showToast("විභාග මාදිලිය ආරම්භ විය! සියලු ප්‍රශ්න වලට පිළිතුරු සපයා 'විභාගය අවසන් කරන්න' ඔබන්න.", "📝");
+            }
+            updateStats();
+            renderNavigator();
+            renderQuestion();
+        }
+
+        // Reset Quiz
+        function resetQuiz(showNotification = true) {
+            currentIndex = 0;
+            examSubmitted = false;
+            userAnswers = new Array(questions.length).fill(null);
+            flagged = new Array(questions.length).fill(false);
+            revealed = new Array(questions.length).fill(false);
+            timerSeconds = 0;
+            document.getElementById('timer-display').textContent = "00:00";
+            document.getElementById('exam-summary-banner').classList.add('hidden');
+            
+            if (mode === 'exam') {
+                document.getElementById('btn-finish-exam').classList.remove('hidden');
+                document.getElementById('btn-reveal').classList.add('hidden');
+            } else {
+                document.getElementById('btn-finish-exam').classList.add('hidden');
+                document.getElementById('btn-reveal').classList.remove('hidden');
+            }
+
+            updateStats();
+            renderNavigator();
+            renderQuestion();
+            if (showNotification) showToast("ප්‍රශ්නාවලිය මුල සිට නැවත ආරම්භ කරන ලදී.", "🔄");
+        }
+
+        // Finish Exam Mode
+        function finishExam() {
+            examSubmitted = true;
+            document.getElementById('btn-finish-exam').classList.add('hidden');
+            document.getElementById('exam-summary-banner').classList.remove('hidden');
+            
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correctIndex) correctCount++;
+            });
+            const percent = Math.round((correctCount / questions.length) * 100);
+            document.getElementById('final-score-text').textContent = `${correctCount} / ${questions.length}`;
+            document.getElementById('final-percent-text').textContent = `${percent}%`;
+            
+            updateStats();
+            renderNavigator();
+            renderQuestion();
+            showToast(`විභාගය අවසන්! ඔබේ ලකුණු: ${correctCount}/${questions.length}`, "🏆");
+        }
+
+        // Render Current Question
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            const userChoice = userAnswers[currentIndex];
+            const isRevealed = (mode === 'practice' && (userChoice !== null || revealed[currentIndex])) || (mode === 'exam' && examSubmitted);
+
+            // Update Header Info
+            document.getElementById('q-badge').textContent = `ප්‍රශ්නය ${String(currentIndex + 1).padStart(2, '0')} / ${questions.length}`;
+            document.getElementById('q-category').textContent = q.category;
+            document.getElementById('q-text').textContent = q.question;
+
+            // Progress Bar
+            const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Logic Puzzle Context Box
+            const contextBox = document.getElementById('q-context-box');
+            if (q.hasLaptopContext) {
+                contextBox.classList.remove('hidden');
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            // Flag Button State
+            const flagBtn = document.getElementById('btn-flag');
+            const flagText = document.getElementById('flag-text');
+            if (flagged[currentIndex]) {
+                flagBtn.className = "flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 transition cursor-pointer";
+                flagText.textContent = "සලකුණු කර ඇත";
+            } else {
+                flagBtn.className = "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition cursor-pointer";
+                flagText.textContent = "සලකුණු කරන්න";
+            }
+
+            // Render Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                let btnStyle = "w-full text-left p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 cursor-pointer ";
+                let badgeStyle = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm math-font shrink-0 ";
+                let statusIcon = "";
+
+                if (!isRevealed) {
+                    if (userChoice === idx) {
+                        btnStyle += "border-blue-900 bg-blue-50 text-blue-950 shadow-sm";
+                        badgeStyle += "bg-blue-900 text-white";
+                    } else {
+                        btnStyle += "border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50 text-slate-800";
+                        badgeStyle += "bg-slate-100 text-slate-700";
+                    }
+                } else {
+                    // Show Correct / Wrong highlights
+                    if (idx === q.correctIndex) {
+                        btnStyle += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold shadow-sm";
+                        badgeStyle += "bg-emerald-600 text-white";
+                        statusIcon = `<span class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg shrink-0">✓ නිවැරදියි</span>`;
+                    } else if (userChoice === idx && idx !== q.correctIndex) {
+                        btnStyle += "border-rose-500 bg-rose-50 text-rose-950";
+                        badgeStyle += "bg-rose-600 text-white";
+                        statusIcon = `<span class="text-xs font-bold bg-rose-600 text-white px-2.5 py-1 rounded-lg shrink-0">✕ ඔබේ පිළිතුර</span>`;
+                    } else {
+                        btnStyle += "border-slate-200 bg-slate-50/60 text-slate-500 opacity-75";
+                        badgeStyle += "bg-slate-200 text-slate-600";
+                    }
+                }
+
+                btn.className = btnStyle;
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="${badgeStyle}">(${idx + 1})</span>
+                        <span class="text-sm sm:text-base">${optText}</span>
+                    </div>
+                    ${statusIcon}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Prev/Next buttons state
+            document.getElementById('btn-prev').disabled = (currentIndex === 0);
+            document.getElementById('btn-next').textContent = (currentIndex === questions.length - 1) ? "පළමු ප්‍රශ්නයට ↺" : "ඊළඟ ප්‍රශ්නය →";
+
+            // Render Solution Card if revealed
+            const solutionCard = document.getElementById('solution-card');
+            if (isRevealed) {
+                solutionCard.classList.remove('hidden');
+                const feedbackBanner = document.getElementById('feedback-banner');
+                
+                if (userChoice === null) {
+                    feedbackBanner.className = "px-5 py-3.5 flex items-center justify-between font-bold text-sm sm:text-base bg-amber-100 text-amber-950 border-b border-amber-200";
+                    feedbackBanner.innerHTML = `<span>💡 නිවැරදි පිළිතුර: (${q.correctIndex + 1}) ${q.options[q.correctIndex]}</span>`;
+                } else if (userChoice === q.correctIndex) {
+                    feedbackBanner.className = "px-5 py-3.5 flex items-center justify-between font-bold text-sm sm:text-base bg-emerald-600 text-white";
+                    feedbackBanner.innerHTML = `<span>🎉 විශිෂ්ටයි! ඔබේ පිළිතුර නිවැරදියි.</span><span>ලකුණු +1</span>`;
+                } else {
+                    feedbackBanner.className = "px-5 py-3.5 flex items-center justify-between font-bold text-sm sm:text-base bg-rose-600 text-white";
+                    feedbackBanner.innerHTML = `<span>❌ වැරදියි! නිවැරදි පිළිතුර: (${q.correctIndex + 1}) ${q.options[q.correctIndex]}</span>`;
+                }
+
+                document.getElementById('sol-short-text').innerHTML = q.shortMethod;
+                document.getElementById('sol-long-text').innerHTML = q.longMethod;
+                switchSolutionTab(activeTab);
+            } else {
+                solutionCard.classList.add('hidden');
+            }
+        }
+
+        // Select Option
+        function selectOption(optionIdx) {
+            if (mode === 'exam' && examSubmitted) return;
+            if (mode === 'practice' && userAnswers[currentIndex] !== null) return; // Lock in practice mode once answered
+
+            userAnswers[currentIndex] = optionIdx;
+            updateStats();
+            renderNavigator();
+            renderQuestion();
+        }
+
+        // Reveal Solution in Practice Mode
+        function revealSolution() {
+            revealed[currentIndex] = true;
+            renderQuestion();
+        }
+
+        // Switch Solution Tab
+        function switchSolutionTab(tab) {
+            activeTab = tab;
+            const tabShort = document.getElementById('tab-short');
+            const tabLong = document.getElementById('tab-long');
+            const tabBoth = document.getElementById('tab-both');
+            
+            const boxShort = document.getElementById('sol-short-box');
+            const boxLong = document.getElementById('sol-long-box');
+
+            const activeClass = "px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm border-t border-x transition cursor-pointer bg-white text-blue-950 border-slate-200 -mb-px shadow-sm";
+            const inactiveClass = "px-4 py-2 rounded-t-xl font-bold text-xs sm:text-sm border-t border-x transition cursor-pointer bg-slate-100 text-slate-600 border-transparent hover:text-slate-900";
+
+            tabShort.className = (tab === 'short') ? activeClass : inactiveClass;
+            tabLong.className = (tab === 'long') ? activeClass : inactiveClass;
+            tabBoth.className = (tab === 'both') ? activeClass + " hidden sm:inline-block" : inactiveClass + " hidden sm:inline-block";
+
+            if (tab === 'short') {
+                boxShort.classList.remove('hidden');
+                boxLong.classList.add('hidden');
+            } else if (tab === 'long') {
+                boxShort.classList.add('hidden');
+                boxLong.classList.remove('hidden');
+            } else {
+                boxShort.classList.remove('hidden');
+                boxLong.classList.remove('hidden');
+            }
+        }
+
+        // Navigation Functions
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderNavigator();
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            renderNavigator();
+            renderQuestion();
+        }
+
+        function goToQuestion(idx) {
+            currentIndex = idx;
+            renderNavigator();
+            renderQuestion();
+        }
+
+        function toggleFlag() {
+            flagged[currentIndex] = !flagged[currentIndex];
+            renderNavigator();
+            renderQuestion();
+        }
+
+        // Update Score Stats
+        function updateStats() {
+            let correct = 0;
+            let wrong = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] !== null) {
+                    if (mode === 'practice' || examSubmitted) {
+                        if (userAnswers[idx] === q.correctIndex) correct++;
+                        else wrong++;
+                    }
+                }
+            });
+
+            document.getElementById('score-correct').textContent = correct;
+            document.getElementById('score-wrong').textContent = wrong;
+        }
+
+        // Render Navigator Palette
+        function renderNavigator() {
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const ans = userAnswers[idx];
+                const isRevealed = (mode === 'practice' && ans !== null) || (mode === 'exam' && examSubmitted);
+                
+                let cls = "h-10 rounded-xl font-bold text-xs math-font transition flex items-center justify-center relative cursor-pointer border ";
+
+                if (idx === currentIndex) {
+                    cls += "ring-2 ring-offset-1 ring-blue-900 ";
+                }
+
+                if (isRevealed && ans !== null) {
+                    if (ans === q.correctIndex) {
+                        cls += "bg-emerald-500 text-white border-emerald-600";
+                    } else {
+                        cls += "bg-rose-500 text-white border-rose-600";
+                    }
+                } else if (ans !== null) {
+                    cls += "bg-blue-900 text-white border-blue-950";
+                } else {
+                    cls += "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => goToQuestion(idx);
+                btn.innerHTML = `
+                    <span>${String(idx + 1).padStart(2, '0')}</span>
+                    ${flagged[idx] ? '<span class="absolute -top-1 -right-1 w-3 h-3 bg-amber-400 rounded-full border border-white"></span>' : ''}
+                `;
+                navGrid.appendChild(btn);
+            });
+        }
+
+        // Download Complete Standalone HTML File
+        function downloadQuizHTML() {
+            try {
+                // Capture the full clean HTML document
+                const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'LLB_Entrance_2027_IQ_Logic_Quiz.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showToast("HTML ගොනුව බාගත වීම ආරම්භ විය! (LLB_Entrance_2027_IQ_Logic_Quiz.html)", "✅");
+            } catch (err) {
+                showToast("බාගත කිරීමේදී දෝෂයක් ඇති විය. කරුණාකර 'කේතය ලබාගන්න' භාවිතා කරන්න.", "⚠️");
+            }
+        }
+
+        // Source Code Modal Controls
+        function openCodeModal() {
+            const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            document.getElementById('source-code-textarea').value = fullHTML;
+            const modal = document.getElementById('code-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+            const modal = document.getElementById('code-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySourceCode() {
+            const textarea = document.getElementById('source-code-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 999999);
+            try {
+                document.execCommand('copy');
+                showToast("සම්පූර්ණ HTML කේතය පිටපත් කර ගන්නා ලදී!", "📋");
+            } catch (e) {
+                showToast("කේතය පිටපත් කිරීමට අසමත් විය.", "⚠️");
+            }
+        }
+
+        // Toast Helper
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Start App on Load
+        window.onload = init;
+    </script>
+</body>
+</html>
